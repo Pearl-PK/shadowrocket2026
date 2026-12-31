@@ -1,1 +1,32 @@
-123
+#!name=ES文件浏览器去广告
+#!desc=个人测试使用，添加脚本需谨慎！！！
+#!category=ES文件浏览器去广告
+
+[URL Rewrite]
+# > 开屏广告
+^https?:\/\/dsp-resource\.ad-scope\.com.cn _ reject-dict
+# > 开屏广告附带小图标
+^https?:\/\/res1\.hubcloud\.com\.cn url _ reject-dict
+# > JS监测文件
+^https?:\/\/mv-ps\.xdplt\.com\/api url _ reject-dict
+^https?:\/\/sdk\.beizi\.biz _ reject-dict
+^https?:\/\/dsp-tracer\.adn-plus\.com\.cn _ reject-dict
+^https?:\/\/mobads\.baidu\.com\/ads url _ reject-dict
+^https?:\/\/open\.e\.kuaishou\.com\/rest _ reject-dict
+^https?:\/\/gdfp\.gifshow\.com\/rest _ reject-dict
+^https?:\/\/ios\.bugly\.qq\.com\/rqd _ reject-dict
+^https?:\/\/api-htp\.beizi\.biz\/mb _ reject-dict
+^https?:\/\/ulogs\.umeng\.com _ reject-dict
+^https?:\/\/bgg\.baidu\.com\/bgg _ reject-dict
+^https?:\/\/sdktmp\.hubcloud\.com\.cn\/v1 _ reject-dict
+^https?:\/\/sdk\.tj-haorui\.cn\/sdk _ reject-dict
+# > 使用下面2条会导致APP无法打开
+# > ^http?:\/\/icanhazip\.com _ reject-dict
+# > ^https?:\/\/iects\.doglobal\.net _ reject-dict
+# > 淘宝活动跳转
+^https?:\/\/utoken\.umeng\.com\/anti _ reject-dict
+
+[MITM]
+# 开启 HTTP/2 MitM 多路复用，仅对核心接口域名启用 HTTPS 解密
+h2 = true
+hostname = %APPEND% dsp-tracer.adn-plus.com.cn, mv-ps.xdplt.com, sdk.beizi.biz, res1.hubcloud.com.cn, dsp-resource.ad-scope.com.cn, mobads.baidu.com, open.e.kuaishou.com, gdfp.gifshow.com, ios.bugly.qq.com, api-htp.beizi.biz, ulogs.umeng.com, bgg.baidu.com, utoken.umeng.com, sdktmp.hubcloud.com.cn, sdk.tj-haorui.cn, icanhazip.com, iects.doglobal.net
